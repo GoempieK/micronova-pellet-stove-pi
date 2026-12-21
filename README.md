@@ -129,10 +129,30 @@ python3 dashboard/server.py              # simulation, safe to try without a sto
 python3 dashboard/server.py --real       # real stove on /dev/ttyUSB0
 ```
 
-Open `http://<pi-address>:8080` (simple page) or `http://<pi-address>:8080/?pro` (all details).
-The simple page shows a drawn stove that animates with the real state, the status in one sentence,
-one big context button (Switch on / Switch off / Clear alarm), room temperature, set temperature and
-power P1-P5. Every action asks "Yes / No" first and is logged with the old value.
+The dashboard has two views on the same port:
+
+| Simple page — `http://<pi-address>:8080` | Pro section — `http://<pi-address>:8080/?pro` |
+|---|---|
+| <img src="docs/screenshots/simple.png" width="300" alt="Simple page"> | <img src="docs/screenshots/pro.png" width="520" alt="Pro section"> |
+
+**Simple page**, for everyday use by anyone in the house: a drawn stove that animates with the real state
+(flames and smoke when burning, a glow while starting or waiting, dark red on a fault), the status in one plain
+sentence, **one big button** that fits the situation (Switch on / Switch off / Clear alarm), the room temperature,
+the desired temperature with − / + and power P1-P5. Every action asks "Yes / No" first.
+
+**Pro section** (add `?pro` to the address, then switch with the *Stove* / *Pro* tabs), for tinkering:
+
+- status code, live auger time, room and flue gas temperature, set point and actual power;
+- a chart of flue gas and room temperature since the dashboard started;
+- power setting with the exact EEPROM address it writes, and a confirmation dialog that shows the raw frame;
+- live logs (`stove-live.log` and `command-log.txt`, where every write is logged with the old value);
+- a table of **all 256 RAM and 256 EEPROM values**, with every known address explained and marked
+  *confirmed* or *hypothesis*; "Re-read everything" reads the whole memory in about a minute.
+
+![Pro section: memory table](docs/screenshots/pro-memory.png)
+
+*Screenshots taken in simulation mode (`python3 dashboard/server.py`), which emulates the stove from the real
+scan in `data/`; the EEPROM values shown are from before the auger tuning described above.*
 Running it as a service, the HTTP API and the architecture: [docs/dashboard.md](docs/dashboard.md).
 
 > [!CAUTION]

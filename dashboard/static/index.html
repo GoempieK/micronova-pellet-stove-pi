@@ -406,6 +406,7 @@ $('bPower').onclick = () => action('power', pending.power, 'Change the power lev
 const LOGS = {live: 'stove-live.log', commands: 'command-log.txt', 'sim-live': 'sim-live.log', 'sim-commands': 'sim-command-log.txt'};
 function logButtons() {
   const names = Object.keys(LOGS).filter(n => S.simulated || !n.startsWith('sim'));
+  if (S.simulated && !logButtons.done) { logName = 'sim-live'; logButtons.done = true; }
   $('logtabs').innerHTML = names.map(n => `<button class="btn ${n === logName ? 'on' : ''}" data-log="${n}">${LOGS[n]}</button>`).join('');
   $('logtabs').querySelectorAll('button').forEach(b => b.onclick = () => { logName = b.dataset.log; loadLog(true); });
 }

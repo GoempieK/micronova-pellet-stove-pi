@@ -35,7 +35,7 @@ A complete dump (stove off) is in [`data/scan_2026-12-18.csv`](../data/scan_2026
 | `0x04` | Copy of the power level (P158 project) |  | confirmed |
 | `0x07` | Countdown minutes (together with 0x13) | min | hypothesis |
 | `0x0A` | Room/convection fan level, 0 when stopped (P158 + micronova-controller) |  | confirmed |
-| `0x0D` | Live auger on-time | x0.1 s | confirmed |
+| `0x0D` | Live auger on-time | × 0.1 s | confirmed |
 | `0x13` | Countdown seconds (together with 0x07) | s | hypothesis |
 | `0x19` | Power level? (stayed 3 while 0x7F changed the power) |  | hypothesis |
 | `0x1F` | Bit field (P158: bit 4 clears when the set point is reached) |  | hypothesis |
@@ -65,13 +65,13 @@ A complete dump (stove off) is in [`data/scan_2026-12-18.csv`](../data/scan_2026
 | `0x00` | Pr01 max. ignition time (time-out) | min | confirmed |
 | `0x01` | Flame phase duration (status 3) | min | confirmed |
 | `0x02` | Pr03 brazier cleaning interval (RAM 0x32 counts down from this) | min | confirmed |
-| `0x03` | Auger time during ignition | x0.1 s per 4 s | confirmed |
-| `0x04` | Auger time during flame phase (Pr05) | x0.1 s per 4 s | confirmed |
-| `0x05` | Auger time power 1 | x0.1 s per 4 s | confirmed |
-| `0x06` | Auger time power 2 | x0.1 s per 4 s | confirmed |
-| `0x07` | Auger time power 3 | x0.1 s per 4 s | confirmed |
-| `0x08` | Auger time power 4 (0 = internal default 25) | x0.1 s per 4 s | confirmed |
-| `0x09` | Auger time power 5 (0 = internal default 30) | x0.1 s per 4 s | confirmed |
+| `0x03` | Auger time during ignition | × 0.1 s per 4 s | confirmed |
+| `0x04` | Auger time during flame phase (Pr05) | × 0.1 s per 4 s | confirmed |
+| `0x05` | Auger time power 1 | × 0.1 s per 4 s | confirmed |
+| `0x06` | Auger time power 2 | × 0.1 s per 4 s | confirmed |
+| `0x07` | Auger time power 3 | × 0.1 s per 4 s | confirmed |
+| `0x08` | Auger time power 4 (0 = internal default 25) | × 0.1 s per 4 s | confirmed |
+| `0x09` | Auger time power 5 (0 = internal default 30) | × 0.1 s per 4 s | confirmed |
 | `0x0A` | Alarm delay (P158) | s | hypothesis |
 | `0x0B` | Brazier cleaning duration (P158) | s | hypothesis |
 | `0x0C` | Min. flue gas temperature, value + 30 (P158) | °C | hypothesis |

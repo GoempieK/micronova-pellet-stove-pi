@@ -13,6 +13,14 @@ library HTTP server plus `pyserial`, and one HTML file with inline CSS and JavaS
   live logs, and a table of all 256 RAM and 256 EEPROM values with the known addresses marked *confirmed* or
   *hypothesis*. "Re-read everything" takes about a minute.
 
+## Screenshots
+
+| Simple page | Pro section |
+|---|---|
+| <img src="screenshots/simple.png" width="300"> | <img src="screenshots/pro.png" width="520"> |
+
+![Memory table](screenshots/pro-memory.png)
+
 ## Run
 
 ```bash

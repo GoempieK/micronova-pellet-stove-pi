@@ -176,7 +176,7 @@ def tail(path, n):
             lines = f.read().decode(errors="replace").splitlines()
         return lines[-n:]
     except FileNotFoundError:
-        return [f"(file {path} does not exist yet)"]
+        return [f"({os.path.basename(path)} does not exist yet)"]
 
 
 def make_handler(app, logs):
