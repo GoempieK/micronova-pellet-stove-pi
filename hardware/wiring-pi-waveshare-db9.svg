@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="670" viewBox="0 0 1200 670"><rect width="100%" height="100%" fill="white"/>
+<text x="600" y="36" font-family="DejaVu Sans, Arial" font-size="22" fill="#111" text-anchor="middle" font-weight="bold">Raspberry Pi → isolated Waveshare USB-TTL → stove DB9 (no soldering)</text>
+<text x="600" y="60" font-family="DejaVu Sans, Arial" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">Screw terminals only · one Schottky diode · three wires · 1200 baud 8N2</text>
+<rect x="30" y="170" width="170" height="150" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+<text x="115" y="160" font-family="DejaVu Sans, Arial" font-size="16" fill="#111" text-anchor="middle" font-weight="bold">Raspberry Pi 5</text>
+<text x="115" y="240" font-family="DejaVu Sans, Arial" font-size="14" fill="#333" text-anchor="middle" font-weight="normal">Python 3</text>
+<text x="115" y="262" font-family="DejaVu Sans, Arial" font-size="14" fill="#333" text-anchor="middle" font-weight="normal">pyserial</text>
+<line x1="200" y1="245" x2="300" y2="245" stroke="#555" stroke-width="8"/>
+<text x="250" y="232" font-family="DejaVu Sans, Arial" font-size="12" fill="#555" text-anchor="middle" font-weight="normal">USB</text>
+<rect x="300" y="120" width="260" height="320" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="3"/>
+<text x="430" y="108" font-family="DejaVu Sans, Arial" font-size="15" fill="#111" text-anchor="middle" font-weight="bold">Waveshare isolated USB→TTL (FT232RNL)</text>
+<text x="480" y="170" font-family="DejaVu Sans, Arial" font-size="13" fill="#d32f2f" text-anchor="middle" font-weight="bold">TTL switch on 5V</text>
+<line x1="390" y1="130" x2="390" y2="430" stroke="#9e9e9e" stroke-width="2" stroke-dasharray="8,6"/>
+<text x="345" y="300" font-family="DejaVu Sans, Arial" font-size="13" fill="#6a1b9a" text-anchor="middle" font-weight="bold">USB</text>
+<text x="345" y="318" font-family="DejaVu Sans, Arial" font-size="11" fill="#6a1b9a" text-anchor="middle" font-weight="normal">(Pi side)</text>
+<text x="475" y="300" font-family="DejaVu Sans, Arial" font-size="11" fill="#777" text-anchor="middle" font-weight="normal">isolation</text>
+<circle cx="560" cy="220" r="8" fill="#ef6c00"/>
+<text x="548" y="225" font-family="DejaVu Sans, Arial" font-size="14" fill="#ef6c00" text-anchor="end" font-weight="bold">RXD</text>
+<circle cx="560" cy="300" r="8" fill="#1565c0"/>
+<text x="548" y="305" font-family="DejaVu Sans, Arial" font-size="14" fill="#1565c0" text-anchor="end" font-weight="bold">TXD</text>
+<circle cx="560" cy="420" r="8" fill="#111"/>
+<text x="548" y="425" font-family="DejaVu Sans, Arial" font-size="14" fill="#111" text-anchor="end" font-weight="bold">GND</text>
+<text x="560" y="465" font-family="DejaVu Sans, Arial" font-size="12" fill="#555" text-anchor="middle" font-weight="normal">screw terminals</text>
+<rect x="900" y="120" width="230" height="320" rx="6" fill="#eceff1" stroke="#333" stroke-width="3"/>
+<text x="1015" y="108" font-family="DejaVu Sans, Arial" font-size="15" fill="#111" text-anchor="middle" font-weight="bold">DB9 male → screw terminals</text>
+<text x="1015" y="460" font-family="DejaVu Sans, Arial" font-size="12" fill="#555" text-anchor="middle" font-weight="normal">plugs into the stove (female)</text>
+<circle cx="900" cy="250" r="8" fill="#1565c0"/>
+<text x="916" y="256" font-family="DejaVu Sans, Arial" font-size="14" fill="#1565c0" text-anchor="start" font-weight="bold">pin 7 SERIAL</text>
+<circle cx="900" cy="420" r="8" fill="#111"/>
+<text x="916" y="426" font-family="DejaVu Sans, Arial" font-size="14" fill="#111" text-anchor="start" font-weight="bold">pin 8 GND</text>
+<text x="916" y="300" font-family="DejaVu Sans, Arial" font-size="13" fill="#888" text-anchor="start" font-weight="bold">pin 1 5V  ✕ leave free</text>
+<text x="916" y="326" font-family="DejaVu Sans, Arial" font-size="13" fill="#d32f2f" text-anchor="start" font-weight="bold">pin 3 ~17 V  ✕ NEVER</text>
+<polyline points="560,220 760,220 760,250 900,250" fill="none" stroke="#ef6c00" stroke-width="3"/>
+<circle cx="760" cy="250" r="6" fill="#1565c0"/>
+<line x1="560" y1="300" x2="672" y2="300" stroke="#1565c0" stroke-width="3"/>
+<polygon points="700,284 700,316 672,300" fill="#fff" stroke="#333" stroke-width="3"/>
+<line x1="670" y1="282" x2="670" y2="318" stroke="#333" stroke-width="4"/>
+<polyline points="700,300 760,300 760,250" fill="none" stroke="#1565c0" stroke-width="3"/>
+<text x="686" y="345" font-family="DejaVu Sans, Arial" font-size="14" fill="#333" text-anchor="middle" font-weight="bold">D1 Schottky</text>
+<text x="686" y="363" font-family="DejaVu Sans, Arial" font-size="12" fill="#333" text-anchor="middle" font-weight="normal">1N5819 / BAT43</text>
+<text x="686" y="381" font-family="DejaVu Sans, Arial" font-size="12" fill="#d32f2f" text-anchor="middle" font-weight="bold">stripe (cathode) to TXD</text>
+<line x1="560" y1="420" x2="900" y2="420" stroke="#111" stroke-width="3"/>
+<rect x="30" y="500" width="1140" height="150" rx="6" fill="#fafafa" stroke="#bbb" stroke-width="2"/>
+<text x="50" y="528" font-family="DejaVu Sans, Arial" font-size="13.5" fill="#333" text-anchor="start" font-weight="normal">• The RXD wire and the diode's anode share the terminal of DB9 pin 7 (SERIAL). The cathode (striped side) goes into the TXD terminal.</text>
+<text x="50" y="554" font-family="DejaVu Sans, Arial" font-size="13.5" fill="#333" text-anchor="start" font-weight="normal">• TXD low → the diode pulls SERIAL low. TXD high → the diode blocks and the stove's own pull-up keeps the line high (idle).</text>
+<text x="50" y="580" font-family="DejaVu Sans, Arial" font-size="13.5" fill="#333" text-anchor="start" font-weight="normal">• The adapter receives its own bytes back (echo); the software discards them. DB9 pins 1 and 3 stay unconnected.</text>
+<text x="50" y="606" font-family="DejaVu Sans, Arial" font-size="13.5" fill="#d32f2f" text-anchor="start" font-weight="normal">• ⚠ On this Ravelli Flat 900 pin 7 = SERIAL and pin 8 = GND. Most online sources say the opposite (7 = GND, 8 = SERIAL).</text>
+<text x="50" y="632" font-family="DejaVu Sans, Arial" font-size="13.5" fill="#333" text-anchor="start" font-weight="normal">   Measure first: GND beeps through to the minus of the coin cell on the board; SERIAL idles at ≈ 5 V against GND.</text>
+</svg>

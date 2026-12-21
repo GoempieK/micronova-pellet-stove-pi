@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690"><rect width="100%" height="100%" fill="white"/>
+<text x="600" y="38" font-family="DejaVu Sans, Arial" font-size="22" fill="#111" text-anchor="middle" font-weight="bold">Micronova PL023-G01 – DB9 serial port (Ravelli Flat 900)</text>
+<text x="600" y="62" font-family="DejaVu Sans, Arial" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">Front view of the stove's female socket (you look into the holes)</text>
+<path d="M330,110 L870,110 L820,330 L380,330 Z" fill="#cfd8dc" stroke="#37474f" stroke-width="4"/>
+<circle cx="410" cy="175" r="24" fill="white" stroke="#90a4ae" stroke-width="2"/>
+<text x="410" y="181" font-family="DejaVu Sans, Arial" font-size="18" fill="#90a4ae" text-anchor="middle" font-weight="bold">5</text>
+<circle cx="505" cy="175" r="24" fill="white" stroke="#90a4ae" stroke-width="2"/>
+<text x="505" y="181" font-family="DejaVu Sans, Arial" font-size="18" fill="#90a4ae" text-anchor="middle" font-weight="bold">4</text>
+<circle cx="600" cy="175" r="24" fill="white" stroke="#d32f2f" stroke-width="5"/>
+<text x="600" y="181" font-family="DejaVu Sans, Arial" font-size="18" fill="#d32f2f" text-anchor="middle" font-weight="bold">3</text>
+<text x="600" y="137" font-family="DejaVu Sans, Arial" font-size="14" fill="#d32f2f" text-anchor="middle" font-weight="bold">~17 V</text>
+<circle cx="695" cy="175" r="24" fill="white" stroke="#90a4ae" stroke-width="2"/>
+<text x="695" y="181" font-family="DejaVu Sans, Arial" font-size="18" fill="#90a4ae" text-anchor="middle" font-weight="bold">2</text>
+<circle cx="790" cy="175" r="24" fill="white" stroke="#888" stroke-width="5"/>
+<text x="790" y="181" font-family="DejaVu Sans, Arial" font-size="18" fill="#888" text-anchor="middle" font-weight="bold">1</text>
+<text x="790" y="137" font-family="DejaVu Sans, Arial" font-size="14" fill="#888" text-anchor="middle" font-weight="bold">5 V</text>
+<circle cx="457" cy="270" r="24" fill="white" stroke="#90a4ae" stroke-width="2"/>
+<text x="457" y="276" font-family="DejaVu Sans, Arial" font-size="18" fill="#90a4ae" text-anchor="middle" font-weight="bold">9</text>
+<circle cx="552" cy="270" r="24" fill="white" stroke="#111" stroke-width="5"/>
+<text x="552" y="276" font-family="DejaVu Sans, Arial" font-size="18" fill="#111" text-anchor="middle" font-weight="bold">8</text>
+<text x="552" y="320" font-family="DejaVu Sans, Arial" font-size="14" fill="#111" text-anchor="middle" font-weight="bold">GND</text>
+<circle cx="647" cy="270" r="24" fill="white" stroke="#1565c0" stroke-width="5"/>
+<text x="647" y="276" font-family="DejaVu Sans, Arial" font-size="18" fill="#1565c0" text-anchor="middle" font-weight="bold">7</text>
+<text x="647" y="320" font-family="DejaVu Sans, Arial" font-size="14" fill="#1565c0" text-anchor="middle" font-weight="bold">SERIAL</text>
+<circle cx="742" cy="270" r="24" fill="white" stroke="#90a4ae" stroke-width="2"/>
+<text x="742" y="276" font-family="DejaVu Sans, Arial" font-size="18" fill="#90a4ae" text-anchor="middle" font-weight="bold">6</text>
+<rect x="150" y="372" width="900" height="218" rx="6" fill="#fafafa" stroke="#bbb" stroke-width="2"/>
+<text x="180" y="400" font-family="DejaVu Sans, Arial" font-size="15" fill="#111" text-anchor="start" font-weight="bold">Pin</text>
+<text x="330" y="400" font-family="DejaVu Sans, Arial" font-size="15" fill="#111" text-anchor="start" font-weight="bold">Function on this stove</text>
+<text x="800" y="400" font-family="DejaVu Sans, Arial" font-size="15" fill="#111" text-anchor="start" font-weight="bold">Connect?</text>
+<text x="180" y="434" font-family="DejaVu Sans, Arial" font-size="15" fill="#1565c0" text-anchor="start" font-weight="normal">7</text>
+<text x="330" y="434" font-family="DejaVu Sans, Arial" font-size="15" fill="#1565c0" text-anchor="start" font-weight="normal">SERIAL (single-wire, half-duplex, idles ≈ 5 V)</text>
+<text x="800" y="434" font-family="DejaVu Sans, Arial" font-size="15" fill="#1565c0" text-anchor="start" font-weight="normal">Yes → RXD + diode anode</text>
+<text x="180" y="468" font-family="DejaVu Sans, Arial" font-size="15" fill="#111" text-anchor="start" font-weight="normal">8</text>
+<text x="330" y="468" font-family="DejaVu Sans, Arial" font-size="15" fill="#111" text-anchor="start" font-weight="normal">GND (stove side)</text>
+<text x="800" y="468" font-family="DejaVu Sans, Arial" font-size="15" fill="#111" text-anchor="start" font-weight="normal">Yes → adapter GND</text>
+<text x="180" y="502" font-family="DejaVu Sans, Arial" font-size="15" fill="#d32f2f" text-anchor="start" font-weight="normal">3</text>
+<text x="330" y="502" font-family="DejaVu Sans, Arial" font-size="15" fill="#d32f2f" text-anchor="start" font-weight="normal">Supply ≈ 17 V (powers Wi-Fi modules)</text>
+<text x="800" y="502" font-family="DejaVu Sans, Arial" font-size="15" fill="#d32f2f" text-anchor="start" font-weight="normal">NEVER</text>
+<text x="180" y="536" font-family="DejaVu Sans, Arial" font-size="15" fill="#111" text-anchor="start" font-weight="normal">1</text>
+<text x="330" y="536" font-family="DejaVu Sans, Arial" font-size="15" fill="#111" text-anchor="start" font-weight="normal">5 V</text>
+<text x="800" y="536" font-family="DejaVu Sans, Arial" font-size="15" fill="#111" text-anchor="start" font-weight="normal">No</text>
+<text x="180" y="570" font-family="DejaVu Sans, Arial" font-size="15" fill="#111" text-anchor="start" font-weight="normal">2, 4, 5, 6, 9</text>
+<text x="330" y="570" font-family="DejaVu Sans, Arial" font-size="15" fill="#111" text-anchor="start" font-weight="normal">not used</text>
+<text x="800" y="570" font-family="DejaVu Sans, Arial" font-size="15" fill="#111" text-anchor="start" font-weight="normal">No</text>
+<text x="600" y="640" font-family="DejaVu Sans, Arial" font-size="14" fill="#d32f2f" text-anchor="middle" font-weight="bold">⚠ Swapped compared with most published Micronova pinouts (7 = GND, 8 = SERIAL). Always measure your own stove first.</text>
+<text x="600" y="664" font-family="DejaVu Sans, Arial" font-size="13" fill="#555" text-anchor="middle" font-weight="normal">Pin numbers are usually moulded in tiny print next to the holes – trust those over any drawing.</text>
+</svg>

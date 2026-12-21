@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.log
+command-log.txt
+dashboard/sim-command-log.txt
+.ttyUSB0.lock
+# your own captures (keep the reference scan in data/)
+/*.csv

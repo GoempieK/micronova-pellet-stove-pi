@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stove</title>
+<style>
+  :root {
+    --bg: #f4f2ee; --card: #fff; --ink: #1d1b18; --muted: #6d675f; --line: #e3ded6;
+    --accent: #c2410c; --ok: #15803d; --warn: #b45309; --bad: #b91c1c; --blue: #1d4ed8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161412; --card: #211e1b; --ink: #f1ede7; --muted: #a39b90; --line: #36312c;
+            --accent: #fb923c; --ok: #4ade80; --warn: #fbbf24; --bad: #f87171; --blue: #93c5fd; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: var(--bg); color: var(--ink); }
+  header { display: flex; align-items: center; gap: 12px; padding: 14px 18px;
+           border-bottom: 1px solid var(--line); background: var(--card); position: sticky; top: 0; z-index: 2; }
+  header h1 { font-size: 17px; margin: 0; flex: 1; }
+  .tabs button { border: 1px solid var(--line); background: none; color: var(--ink);
+                 padding: 6px 14px; border-radius: 999px; cursor: pointer; font: inherit; }
+  .tabs button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .sim { background: var(--warn); color: #fff; font-size: 12px; font-weight: 600;
+         padding: 3px 9px; border-radius: 999px; }
+  main { max-width: 980px; margin: 0 auto; padding: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 12px; }
+  .status { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--muted); flex: none; }
+  .status .name { font-size: 28px; font-weight: 650; }
+  .status .sub { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .tile { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .tile .l { color: var(--muted); font-size: 12px; }
+  .tile .v { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .tile .v small { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .btn { border: 0; border-radius: 10px; padding: 11px 20px; font: inherit; font-weight: 600; cursor: pointer;
+         background: var(--line); color: var(--ink); }
+  .btn.go { background: var(--ok); color: #fff; }
+  .btn.stop { background: var(--bad); color: #fff; }
+  .btn.reset { background: var(--warn); color: #fff; }
+  .btn.on { background: var(--ink); color: var(--bg); }
+  .btn:disabled { opacity: .35; cursor: not-allowed; }
+  .set { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .set .val { font-size: 24px; font-weight: 650; min-width: 70px; text-align: center; font-variant-numeric: tabular-nums; }
+  .set .round { width: 40px; height: 40px; border-radius: 50%; padding: 0; font-size: 20px; }
+  .set .current, .current { color: var(--muted); font-size: 13px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .row2 { grid-template-columns: 1fr; } }
+  svg { width: 100%; height: 170px; display: block; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 3px; vertical-align: middle; margin-right: 5px; }
+  pre.log { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+            max-height: 340px; overflow: auto; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; margin: 0; white-space: pre-wrap; }
+  .logtabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .logtabs button { font-size: 13px; padding: 4px 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; position: sticky; top: 0; background: var(--card); }
+  td.mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  tr.known td { font-weight: 600; }
+  .tag { font-size: 11px; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); font-weight: 500; }
+  .tag.z { color: var(--ok); border-color: var(--ok); }
+  .tablewrap { max-height: 520px; overflow: auto; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; flex: 1; }
+  .bar div { height: 100%; background: var(--accent); width: 0; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .error { color: var(--bad); font-size: 13px; }
+  dialog { border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); max-width: 420px; padding: 20px; }
+  dialog::backdrop { background: rgba(0,0,0,.45); }
+  dialog h3 { margin: 0 0 8px; }
+  dialog code { font-size: 13px; background: var(--bg); padding: 2px 6px; border-radius: 6px; }
+  .warning { background: color-mix(in srgb, var(--warn) 15%, transparent); border-left: 3px solid var(--warn); padding: 8px 10px; border-radius: 6px; font-size: 13px; margin: 10px 0; }
+  .hidden { display: none !important; }
+  .simple { max-width: 520px; margin: 0 auto; }
+  .card.big { text-align: center; padding: 26px 20px; }
+  .sName { font-size: 30px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .sName .dot { width: 20px; height: 20px; }
+  .sHint { font-size: 19px; color: var(--muted); margin: 10px 0 4px; min-height: 1em; }
+  .sLabel { font-size: 19px; color: var(--muted); }
+  .sRoom { font-size: 72px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .sSet { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 8px; }
+  .sWish { font-size: 60px; font-weight: 700; min-width: 120px; font-variant-numeric: tabular-nums; }
+  .btn.roundbig { width: 72px; height: 72px; border-radius: 50%; font-size: 38px; padding: 0; line-height: 1; }
+  .btn.huge { display: block; width: 100%; margin-top: 18px; padding: 20px; font-size: 24px; border-radius: 16px; }
+  .card.warm { transition: background 1.5s; }
+  .card.warm.burning { background: radial-gradient(circle at 50% 30%, color-mix(in srgb, #ff8a1f 22%, var(--card)), var(--card) 70%); }
+  .stove { width: 170px; height: 196px; display: block; margin: 0 auto 8px; overflow: visible; }
+  .stove .fire, .stove .glow, .stove .smoke { opacity: 0; transition: opacity 1.2s; }
+  .stove.burning .fire { opacity: 1; }
+  .stove.starting .glow, .stove.waiting .glow { opacity: .7; animation: pulse 2.4s ease-in-out infinite; }
+  .stove.burning .smoke, .stove.starting .smoke { opacity: .35; }
+  .stove .smoke circle { fill: #9a948e; animation: smoke 4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .stove .smoke circle:nth-child(2) { animation-delay: 1.3s; } .stove .smoke circle:nth-child(3) { animation-delay: 2.6s; }
+  .stove.fault .body { fill: #6b3b35; }
+  .fl { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 1.1s ease-in-out infinite alternate; }
+  .f2 { animation-duration: .8s; animation-delay: -.3s; } .f3 { animation-duration: 1.3s; animation-delay: -.6s; } .f4 { animation-duration: .95s; animation-delay: -.2s; }
+  @keyframes flicker { 0% { transform: scale(1, 1) skewX(0); } 50% { transform: scale(.94, 1.08) skewX(2deg); } 100% { transform: scale(1.04, .92) skewX(-2deg); } }
+  @keyframes pulse { 50% { opacity: .25; } }
+  @keyframes smoke { 0% { transform: translateY(0) scale(.6); opacity: .8; } 100% { transform: translateY(-26px) scale(1.4); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .fl, .stove .smoke circle, .stove .glow { animation: none !important; } }
+  .pButtons { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+  .btn.pk { flex: 1; max-width: 80px; padding: 18px 0; font-size: 22px; border-radius: 14px; }
+  .btn.pk.on { background: #ff8a1f; color: #fff; }
+  dialog.plain { text-align: center; max-width: 360px; }
+  dialog.plain h3 { font-size: 24px; margin-bottom: 18px; }
+  dialog.plain .tech { display: none !important; }
+  dialog.plain .buttons { justify-content: center; }
+  dialog.plain .btn { font-size: 20px; padding: 14px 28px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔥 Stove</h1>
+  <span id="simTag" class="sim hidden">SIMULATION</span>
+  <div class="tabs"><button data-tab="control" class="on">Stove</button><button data-tab="pro">Pro</button></div>
+</header>
+
+<main>
+  <!-- ============ SIMPLE ============ -->
+  <section id="control" class="simple">
+    <div class="card big warm" id="sCard">
+      <svg class="stove" id="stove" viewBox="0 0 200 230" aria-hidden="true">
+        <defs>
+          <linearGradient id="gGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a201b"/><stop offset="1" stop-color="#120d0a"/></linearGradient>
+          <radialGradient id="gGlow" cx=".5" cy=".85" r=".7"><stop offset="0" stop-color="#ffb347" stop-opacity=".9"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect x="88" y="0" width="24" height="30" rx="3" fill="#5b5550"/>
+        <g class="smoke"><circle cx="100" cy="-4" r="6"/><circle cx="106" cy="-14" r="8"/><circle cx="98" cy="-26" r="10"/></g>
+        <rect class="body" x="30" y="26" width="140" height="180" rx="18" fill="#3d3834"/>
+        <rect x="30" y="26" width="140" height="22" rx="11" fill="#4a4440"/>
+        <rect x="48" y="62" width="104" height="104" rx="12" fill="url(#gGlass)" stroke="#6b645e" stroke-width="5"/>
+        <g class="fire">
+          <rect x="52" y="66" width="96" height="96" rx="9" fill="url(#gGlow)"/>
+          <path class="fl f1" d="M100 158 C76 150 74 126 88 108 C88 122 96 124 98 116 C96 100 104 88 112 80 C110 96 126 108 124 130 C123 148 114 156 100 158Z" fill="#ff7b1c"/>
+          <path class="fl f2" d="M100 158 C86 152 84 138 92 126 C94 136 100 136 101 130 C101 120 106 114 110 108 C110 120 118 128 116 140 C115 151 108 157 100 158Z" fill="#ffc23d"/>
+          <path class="fl f3" d="M78 158 C68 152 68 140 74 132 C76 140 80 140 80 136 C80 130 84 126 86 122 C88 132 92 138 90 148 C89 154 84 158 78 158Z" fill="#ff9a2b"/>
+          <path class="fl f4" d="M122 158 C114 154 112 144 118 136 C119 142 123 142 123 138 C124 132 128 128 130 124 C132 134 134 142 132 150 C130 155 126 158 122 158Z" fill="#ff9a2b"/>
+        </g>
+        <g class="glow"><ellipse cx="100" cy="156" rx="34" ry="6" fill="#ff6a00"/></g>
+        <rect x="56" y="176" width="88" height="8" rx="4" fill="#2c2825"/>
+        <rect x="44" y="206" width="14" height="18" rx="3" fill="#2c2825"/>
+        <rect x="142" y="206" width="14" height="18" rx="3" fill="#2c2825"/>
+      </svg>
+      <div class="sName"><span class="dot" id="sDot"></span><span id="sName">Please wait…</span></div>
+      <div class="sHint" id="sHint"></div>
+      <button class="btn huge" id="sButton" disabled>…</button>
+    </div>
+    <div class="card big">
+      <div class="sLabel">In the room</div>
+      <div class="sRoom"><span id="sRoom">–</span>°</div>
+    </div>
+    <div class="card big">
+      <div class="sLabel">Desired temperature</div>
+      <div class="sSet">
+        <button class="btn roundbig" data-step="temp" data-d="-1" aria-label="colder">−</button>
+        <span class="sWish"><span id="tempNew">–</span>°</span>
+        <button class="btn roundbig" data-step="temp" data-d="1" aria-label="warmer">+</button>
+      </div>
+      <button class="btn huge go hidden" id="bTemp">Save</button>
+    </div>
+    <div class="card big">
+      <div class="sLabel">Power</div>
+      <div class="pButtons" id="pButtons">
+        <button class="btn pk" data-p="1">P1</button><button class="btn pk" data-p="2">P2</button><button class="btn pk" data-p="3">P3</button><button class="btn pk" data-p="4">P4</button><button class="btn pk" data-p="5">P5</button>
+      </div>
+      <div class="sHint" style="font-size:16px">P1 = gentle · P5 = full power</div>
+    </div>
+  </section>
+
+  <!-- ============ PRO ============ -->
+  <section id="pro" class="hidden">
+    <div class="card">
+      <div class="status">
+        <span class="dot" id="dot"></span>
+        <div style="flex:1">
+          <div class="name" id="statusName">…</div>
+          <div class="sub" id="statusSub">connecting…</div>
+        </div>
+      </div>
+      <div class="error" id="error"></div>
+    </div>
+
+    <div class="card">
+      <h2>Temperatures</h2>
+      <div class="grid">
+        <div class="tile"><div class="l">Room</div><div class="v"><span id="room">–</span><small> °C</small></div></div>
+        <div class="tile"><div class="l">Flue gas</div><div class="v"><span id="flue">–</span><small> °C</small></div></div>
+        <div class="tile"><div class="l">Set point</div><div class="v"><span id="setTemp">–</span><small> °C</small></div></div>
+        <div class="tile"><div class="l">Power now</div><div class="v"><span id="power">–</span><small> / 5</small></div></div>
+      </div>
+      <svg id="chart" viewBox="0 0 600 170" preserveAspectRatio="none"></svg>
+      <div class="legend"><span><i style="background:var(--accent)"></i>Flue gas</span><span><i style="background:var(--blue)"></i>Room</span><span id="chartRange"></span></div>
+    </div>
+
+    <div class="row2" style="grid-template-columns:1fr">
+      <div class="card">
+        <h2>Power</h2>
+        <div class="set">
+          <button class="btn round" data-step="power" data-d="-1">−</button>
+          <span class="val">P<span id="powerNew">–</span></span>
+          <button class="btn round" data-step="power" data-d="1">+</button>
+          <button class="btn" id="bPower">Save…</button>
+        </div>
+        <div class="current"><span id="powerCurrent"></span> Save writes EEPROM 0x7F; RAM 0x34 (actual power) follows while burning.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Logs (live)</h2>
+      <div class="logtabs" id="logtabs"></div>
+      <pre class="log" id="logbox">…</pre>
+      <div class="muted" id="logpath"></div>
+    </div>
+
+    <div class="card">
+      <h2>Memory: RAM and EEPROM</h2>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+        <button class="btn" id="bScan">Re-read everything</button>
+        <div class="bar"><div id="scanBar"></div></div>
+        <span class="muted" id="scanInfo">not read yet</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+        <div class="logtabs" style="margin:0"><button class="btn on" data-mem="eeprom">EEPROM</button><button class="btn" data-mem="ram">RAM</button></div>
+        <label class="muted"><input type="checkbox" id="knownOnly"> known addresses only</label>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Address</th><th>Dec</th><th>Hex</th><th>Meaning</th><th></th></tr></thead>
+          <tbody id="memTable"></tbody>
+        </table>
+      </div>
+      <p class="muted">Bold = address with a known or suspected meaning. <span class="tag z">confirmed</span> = confirmed on this stove, <span class="tag">hypothesis</span> = not confirmed yet. A full scan takes about a minute.</p>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <h3 id="dTitle">Confirm</h3>
+  <p id="dDescription" class="tech"></p>
+  <p class="muted tech">Will send: <code id="dFrame"></code><br><span id="dAddress"></span></p>
+  <div class="warning hidden tech" id="dEeprom">This writes a <b>setting in the stove's EEPROM</b>. The old value goes into command-log.txt so you can put it back.</div>
+  <div class="buttons" style="justify-content:flex-end">
+    <button class="btn" id="dNo">Cancel</button>
+    <button class="btn go" id="dYes">Yes, send</button>
+  </div>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const STATUS_COLOR = {0:'--muted',1:'--warn',2:'--warn',3:'--accent',4:'--ok',5:'--ok',6:'--muted',7:'--blue',8:'--bad',9:'--bad',10:'--bad'};
+let S = {}, pending = {temp: null, power: null}, logName = 'live', memKind = 'eeprom', MEM = null;
+
+// plain link = simple page; ?pro shows the tabs and opens Pro
+const PRO = new URLSearchParams(location.search).has('pro');
+if (!PRO) document.querySelector('.tabs').classList.add('hidden');
+
+// tabs
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  $('control').classList.toggle('hidden', b.dataset.tab !== 'control');
+  $('pro').classList.toggle('hidden', b.dataset.tab !== 'pro');
+  if (b.dataset.tab === 'pro') { loadLog(); loadMem(); }
+});
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)} : {});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.status);
+  return j;
+}
+
+async function refresh() {
+  try {
+    S = await api('/api/state');
+    $('simTag').classList.toggle('hidden', !S.simulated);
+    $('statusName').textContent = S.status_text ?? '…';
+    $('dot').style.background = `var(${STATUS_COLOR[S.status] || '--muted'})`;
+    $('statusSub').textContent = `status ${S.status ?? '?'} · auger ${S.auger != null ? (S.auger/10).toFixed(1)+' s' : '–'} · updated ${S.time ?? '–'}` + (S.ok === false ? ' · not all values read' : '');
+    $('room').textContent = S.room ?? '–';
+    $('flue').textContent = S.flue ?? '–';
+    $('setTemp').textContent = S.set_temp ?? '–';
+    $('power').textContent = S.power ?? '–';
+    $('error').textContent = S.error ? 'Bus error: ' + S.error : '';
+    if (pending.temp == null && S.set_temp != null) pending.temp = S.set_temp;
+    if (pending.power == null && S.power_set != null) pending.power = S.power_set;
+    $('tempNew').textContent = pending.temp ?? '–';
+    $('powerNew').textContent = pending.power ?? '–';
+    $('bTemp').classList.toggle('hidden', pending.temp == null || pending.temp === S.set_temp);
+    $('bTemp').textContent = `Save ${pending.temp}°`;
+    $('powerCurrent').textContent = `Currently set: P${S.power_set ?? '–'} (EEPROM 0x7F; RAM 0x19 = ${S.ram19 ?? '–'}).`;
+    $('bPower').disabled = pending.power == null || pending.power === S.power_set;
+    simple();
+    draw(S.history || []);
+  } catch (e) {
+    $('statusSub').textContent = 'No connection to the Pi: ' + e.message;
+    $('sName').textContent = 'No connection';
+    $('sHint').textContent = 'Please try again later.';
+    $('sButton').disabled = true;
+  }
+}
+
+// simple page: plain words, one big button
+const SIMPLE = {
+  0: ['The stove is off', '', 'start'],
+  1: ['The stove is starting', 'This takes about fifteen minutes.', 'off'],
+  2: ['The stove is starting', 'This takes about fifteen minutes.', 'off'],
+  3: ['The stove is starting', 'The fire is being lit.', 'off'],
+  4: ['The stove is burning', '', 'off'],
+  5: ['The stove is burning', 'It is cleaning itself for a moment.', 'off'],
+  6: ['The stove is switching off', 'Please wait, it is cooling down.', null],
+  7: ['The stove is waiting', 'It is warm enough. It will start burning again by itself.', 'off'],
+  8: ['The pellets have run out', 'Refill pellets, then press the button.', 'reset'],
+  9: ['The stove could not light', 'Press the button. If it happens again, ask for help.', 'reset'],
+  10: ['The stove has a fault', 'Press the button. If it happens again, ask for help.', 'reset'],
+};
+const BUTTON = {start: ['Switch on', 'go'], off: ['Switch off', 'stop'], reset: ['Clear alarm', 'reset']};
+function simple() {
+  const [name, hint, actionName] = SIMPLE[S.status] || ['Please wait…', '', null];
+  $('sName').textContent = name;
+  $('sHint').textContent = hint;
+  $('sDot').style.background = `var(${STATUS_COLOR[S.status] || '--muted'})`;
+  $('sRoom').textContent = S.room ?? '–';
+  const k = $('sButton');
+  k.className = 'btn huge' + (actionName ? ' ' + BUTTON[actionName][1] : '');
+  k.textContent = actionName ? BUTTON[actionName][0] : 'Please wait…';
+  k.disabled = !actionName;
+  k.dataset.action = actionName || '';
+  const st = S.status;
+  const mood = [3, 4, 5].includes(st) ? 'burning' : [1, 2].includes(st) ? 'starting' : st === 7 ? 'waiting' : [8, 9, 10].includes(st) ? 'fault' : '';
+  $('stove').setAttribute('class', 'stove ' + mood);
+  $('sCard').classList.toggle('burning', mood === 'burning');
+  document.querySelectorAll('.pk').forEach(b => b.classList.toggle('on', +b.dataset.p === S.power_set));
+}
+document.querySelectorAll('.pk').forEach(b => b.onclick = () => {
+  const p = +b.dataset.p;
+  if (p !== S.power_set) action('power', p, `Set power to P${p}?`, true);
+});
+$('sButton').onclick = () => {
+  const a = $('sButton').dataset.action;
+  const q = {start: 'Switch the stove on?', off: 'Switch the stove off?', reset: 'Clear the alarm?'}[a];
+  if (a) action(a, null, q, true);
+};
+
+function draw(h) {
+  const svg = $('chart');
+  if (h.length < 2) { svg.innerHTML = ''; return; }
+  const W = 600, H = 170, P = 22;
+  const vals = h.flatMap(r => [r[1], r[2]]).filter(v => v != null);
+  const lo = Math.min(...vals, 15), hi = Math.max(...vals, 40);
+  const t0 = h[0][0], t1 = h[h.length-1][0];
+  const x = t => P + (W - P*2) * (t - t0) / Math.max(1, t1 - t0);
+  const y = v => H - P - (H - P*2) * (v - lo) / Math.max(1, hi - lo);
+  const line = i => h.filter(r => r[i] != null).map((r, k) => (k ? 'L' : 'M') + x(r[0]).toFixed(1) + ' ' + y(r[i]).toFixed(1)).join(' ');
+  let g = '';
+  for (const v of [lo, Math.round((lo+hi)/2), hi]) g += `<line x1="${P}" x2="${W-P}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="2" y="${y(v)+4}" font-size="10" fill="var(--muted)">${v}</text>`;
+  svg.innerHTML = g + `<path d="${line(2)}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/>`
+                    + `<path d="${line(1)}" fill="none" stroke="var(--blue)" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+  const min = Math.round((t1 - t0) / 60);
+  $('chartRange').textContent = `last ${min} min (since the dashboard started)`;
+}
+
+// adjust values
+document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => {
+  const k = b.dataset.step, d = +b.dataset.d;
+  if (pending[k] == null) return;
+  pending[k] = k === 'temp' ? Math.min(30, Math.max(7, pending[k] + d)) : Math.min(5, Math.max(1, pending[k] + d));
+  refresh();
+});
+
+// confirmation step
+async function action(name, value, title, plain) {
+  let p;
+  try { p = await api('/api/prepare', {action: name, value}); }
+  catch (e) { alert(plain ? 'That is not possible right now. Please try again later.' : e.message); return; }
+  $('dlg').classList.toggle('plain', !!plain);
+  $('dYes').textContent = plain ? 'Yes' : 'Yes, send';
+  $('dNo').textContent = plain ? 'No' : 'Cancel';
+  $('dTitle').textContent = title;
+  $('dDescription').textContent = p.description;
+  $('dFrame').textContent = p.frame;
+  $('dAddress').textContent = p.address;
+  $('dEeprom').classList.toggle('hidden', !p.eeprom);
+  const dlg = $('dlg');
+  dlg.showModal();
+  $('dNo').onclick = () => dlg.close();
+  $('dYes').onclick = async () => {
+    $('dYes').disabled = true;
+    try {
+      const r = await api('/api/confirm', {token: p.token});
+      dlg.close();
+      if (!r.ok) alert(plain ? 'That did not work. Please try again.' : `Sent, but the reply does not match (reply: ${r.reply || 'none'}). Check the Pro logs.`);
+    } catch (e) { alert(plain ? 'That did not work. Please try again.' : e.message); dlg.close(); }
+    $('dYes').disabled = false;
+    pending = {temp: null, power: null};
+    refresh();
+  };
+}
+$('bTemp').onclick = () => action('temp', pending.temp, `Set the temperature to ${pending.temp}°?`, true);
+$('bPower').onclick = () => action('power', pending.power, 'Change the power level?');
+
+// ---------- Pro ----------
+const LOGS = {live: 'stove-live.log', commands: 'command-log.txt', 'sim-live': 'sim-live.log', 'sim-commands': 'sim-command-log.txt'};
+function logButtons() {
+  const names = Object.keys(LOGS).filter(n => S.simulated || !n.startsWith('sim'));
+  $('logtabs').innerHTML = names.map(n => `<button class="btn ${n === logName ? 'on' : ''}" data-log="${n}">${LOGS[n]}</button>`).join('');
+  $('logtabs').querySelectorAll('button').forEach(b => b.onclick = () => { logName = b.dataset.log; loadLog(true); });
+}
+async function loadLog(scroll) {
+  if ($('pro').classList.contains('hidden')) return;
+  logButtons();
+  const box = $('logbox');
+  const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 20;
+  try {
+    const r = await api('/api/log?name=' + logName + '&n=300');
+    box.textContent = r.lines.join('\n');
+    $('logpath').textContent = r.path + ' · last 300 lines, refreshed every 3 s';
+    if (atBottom || scroll) box.scrollTop = box.scrollHeight;
+  } catch (e) { box.textContent = e.message; }
+}
+document.querySelectorAll('[data-mem]').forEach(b => b.onclick = () => {
+  memKind = b.dataset.mem;
+  document.querySelectorAll('[data-mem]').forEach(x => x.classList.toggle('on', x === b));
+  drawMem();
+});
+$('knownOnly').onchange = drawMem;
+async function loadMem() {
+  if ($('pro').classList.contains('hidden')) return;
+  MEM = await api('/api/memory');
+  const s = MEM.scan;
+  $('scanBar').style.width = (s.busy ? s.progress : (s.time ? 100 : 0)) + '%';
+  $('scanInfo').textContent = s.busy ? `reading… ${s.progress}%` : (s.time ? `fully read ${s.time}` : 'live values only; click "Re-read everything"');
+  $('bScan').disabled = s.busy;
+  drawMem();
+}
+function drawMem() {
+  if (!MEM) return;
+  const rows = MEM[memKind].filter(r => !$('knownOnly').checked || r.meaning);
+  $('memTable').innerHTML = rows.map(r => `<tr class="${r.meaning ? 'known' : ''}"><td class="mono">${r.address}</td><td>${r.value ?? '–'}${r.unit && r.value != null ? ' <span class="muted">' + r.unit + '</span>' : ''}</td><td class="mono">${r.value != null ? r.value.toString(16).toUpperCase().padStart(2,'0') : ''}</td><td>${r.meaning}</td><td>${r.meaning ? (r.confirmed ? '<span class="tag z">confirmed</span>' : '<span class="tag">hypothesis</span>') : ''}</td></tr>`).join('');
+}
+$('bScan').onclick = async () => { await api('/api/scan', {}); loadMem(); };
+
+refresh(); setInterval(refresh, 3000);
+if (PRO) document.querySelector('[data-tab="pro"]').click();
+setInterval(loadLog, 3000);
+setInterval(() => { if (MEM && MEM.scan.busy) loadMem(); else if (!$('pro').classList.contains('hidden') && Math.random() < .2) loadMem(); }, 2000);
+</script>
+</body>
+</html>

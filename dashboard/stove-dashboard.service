@@ -1,0 +1,18 @@
+# systemd USER unit. Install:
+#   mkdir -p ~/.config/systemd/user
+#   cp stove-dashboard.service ~/.config/systemd/user/
+#   (edit the path in ExecStart if you cloned somewhere else)
+#   systemctl --user daemon-reload && systemctl --user enable --now stove-dashboard
+#   sudo loginctl enable-linger $USER     # start at boot without logging in
+[Unit]
+Description=Pellet stove dashboard (Micronova)
+# keep retrying while another process still holds the port
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/python3 %h/micronova-pellet-stove-pi/dashboard/server.py --real
+Restart=on-failure
+RestartSec=20
+
+[Install]
+WantedBy=default.target
